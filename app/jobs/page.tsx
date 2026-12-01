@@ -1,7 +1,14 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
+import { requireJobAccess } from "@/lib/jobAccess";
+
+// Never cache this page: who may see it depends on the logged-in user.
+export const dynamic = "force-dynamic";
 
 export default async function JobsPage() {
+  // Logged out → register page; no business profile → profile setup.
+  await requireJobAccess();
+
   const jobs = await prisma.job.findMany({
     orderBy: { createdAt: "desc" },
   });
