@@ -12,6 +12,12 @@ export default function RegisterPage() {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [cameForJobs, setCameForJobs] = useState(false);
+
+  useEffect(() => {
+    // Set when a logged-out visitor tried to open Find Jobs / a job page.
+    setCameForJobs(new URLSearchParams(window.location.search).get("reason") === "jobs");
+  }, []);
 
   useEffect(() => {
     if (status === "authenticated") {
@@ -41,6 +47,12 @@ export default function RegisterPage() {
   return (
     <div style={{ maxWidth: 400, margin: "80px auto", padding: 20 }}>
       <h1 style={{ marginBottom: 20 }}>Register</h1>
+
+      {cameForJobs && (
+        <p style={{ marginBottom: 20, padding: 12, background: "#fff7e6", border: "1px solid #f0c36d", borderRadius: 4 }}>
+          Please register and complete your business profile to view jobs.
+        </p>
+      )}
 
       <form onSubmit={handleSubmit}>
         <div style={{ marginBottom: 15 }}>
@@ -94,6 +106,10 @@ export default function RegisterPage() {
           Register
         </button>
       </form>
+
+      <p style={{ marginTop: 20, textAlign: "center" }}>
+        Already registered? <a href="/login" style={{ textDecoration: "underline" }}>Log in</a>
+      </p>
     </div>
   );
 }

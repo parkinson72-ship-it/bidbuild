@@ -1,11 +1,17 @@
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
+import { requireJobAccess } from "@/lib/jobAccess";
+
+export const dynamic = "force-dynamic";
 
 export default async function JobDetailsPage({
   params,
 }: {
   params: { id: string };
 }) {
+  // Gate before loading the job; the customer who posted it is always allowed.
+  await requireJobAccess({ allowOwnerOfJobId: params.id });
+
   const job = await prisma.job.findUnique({
     where: { id: params.id },
   });
